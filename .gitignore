@@ -47,6 +47,7 @@ nosetests.xml
 coverage.xml
 *.cover
 *.py.cover
+*.pyc
 *.lcov
 .hypothesis/
 .pytest_cache/
