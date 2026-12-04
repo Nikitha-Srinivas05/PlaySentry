@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import ApiKey, Event
 from app.schemas import EventCreate, EventOut
-from app.security import require_api_key
+from app.rate_limit import rate_limit
 
 router = APIRouter(prefix="/v1", tags=["events"])
 
@@ -13,7 +13,7 @@ router = APIRouter(prefix="/v1", tags=["events"])
 def ingest_event(
     payload: EventCreate,
     db: Session = Depends(get_db),
-    api_key: ApiKey = Depends(require_api_key),
+    api_key: ApiKey = Depends(rate_limit),
 ):
     event = Event(
         api_key_id=api_key.id,
