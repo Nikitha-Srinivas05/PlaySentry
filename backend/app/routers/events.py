@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.detection.engine import run_rules
 from app.models import ApiKey, Event
 from app.schemas import EventCreate, EventOut
 from app.rate_limit import rate_limit
@@ -27,4 +28,5 @@ def ingest_event(
     db.add(event)
     db.commit()
     db.refresh(event)
+    run_rules(event, db)
     return event
