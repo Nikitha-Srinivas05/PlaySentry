@@ -1,19 +1,44 @@
 import { useEffect, useState } from 'react'
+import { clearToken, getMe, getToken } from './api'
+import Alerts from './Alerts'
+import Login from './Login'
 
 export default function App() {
-  const [status, setStatus] = useState('checking...')
+  const [user, setUser] = useState(null)
+  const [checking, setChecking] = useState(Boolean(getToken()))
 
   useEffect(() => {
-    fetch('/health')
-      .then((res) => res.json())
-      .then((data) => setStatus(data.status))
-      .catch(() => setStatus('unreachable'))
+    if (getToken()) {
+      getMe()
+        .then(setUser)
+        .catch(() => clearToken())
+        .finally(() => setChecking(false))
+    }
+    const onExpired = () => setUser(null)
+    window.addEventListener('auth-expired', onExpired)
+    return () => window.removeEventListener('auth-expired', onExpired)
   }, [])
 
+  function logout() {
+    clearToken()
+    setUser(null)
+  }
+
+  if (checking) return <p className="muted center">Loading...</p>
+  if (!user) return <Login onLogin={setUser} />
+
   return (
-    <div style={{ padding: '2rem', fontFamily: 'sans-serif' }}>
-      <h1>PlaySentry</h1>
-      <p>API status: {status}</p>
+    <div className="page">
+      <header>
+        <h1>PlaySentry</h1>
+        <div>
+          <span className="muted">
+            {user.username} ({user.role})
+          </span>
+          <button onClick={logout}>Log out</button>
+        </div>
+      </header>
+      <Alerts />
     </div>
   )
 }
