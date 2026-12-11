@@ -54,3 +54,11 @@ def get_current_user(
     if not user or not user.is_active:
         raise unauthorized
     return user
+
+def require_role(*roles: str):
+    def checker(user: User = Depends(get_current_user)) -> User:
+        if user.role not in roles:
+            raise HTTPException(403, "Insufficient permissions")
+        return user
+
+    return checker

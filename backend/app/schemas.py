@@ -47,3 +47,32 @@ class UserOut(BaseModel):
     id: int
     username: str
     role: str
+
+class AlertOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    rule_name: str
+    severity: str
+    src_ip: str | None
+    description: str
+    event_ids: list[int]
+    status: str
+    created_at: datetime
+
+
+class AlertUpdate(BaseModel):
+    status: Literal["open", "acknowledged", "resolved"]
+
+
+class EventRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    timestamp: datetime
+    received_at: datetime
+    source: str
+    event_type: str
+    src_ip: str | None
+    username: str | None
+    details: dict
