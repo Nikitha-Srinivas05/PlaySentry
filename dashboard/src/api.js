@@ -39,3 +39,7 @@ export const getAlerts = ({ status, severity } = {}) => {
 
 export const updateAlert = (id, status) =>
   request(`/v1/alerts/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) })
+
+export const getEventsOverTime = (hours = 24) => request(`/v1/stats/events-over-time?hours=${hours}`)
+
+export const getTopIps = (hours = 24) => request(`/v1/stats/top-ips?hours=${hours}`)

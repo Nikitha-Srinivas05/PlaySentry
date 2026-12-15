@@ -131,3 +131,25 @@ td {
 .muted { color: #6b7280; }
 .center { text-align: center; margin-top: 4rem; }
 .error { color: #b91c1c; font-size: 0.9rem; }
+
+.charts {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.charts h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.chart {
+  height: 240px;
+}
+
+@media (max-width: 800px) {
+  .charts {
+    grid-template-columns: 1fr;
+  }
+}

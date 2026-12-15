@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { clearToken, getMe, getToken } from './api'
 import Alerts from './Alerts'
+import Charts from './Charts'
 import Login from './Login'
 
 export default function App() {
@@ -38,6 +39,7 @@ export default function App() {
           <button onClick={logout}>Log out</button>
         </div>
       </header>
+      <Charts />
       <Alerts />
     </div>
   )
