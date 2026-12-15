@@ -76,3 +76,12 @@ class EventRead(BaseModel):
     src_ip: str | None
     username: str | None
     details: dict
+
+class TimeBucket(BaseModel):
+    hour: datetime
+    count: int
+
+
+class TopIp(BaseModel):
+    src_ip: str
+    alerts: int
